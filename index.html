@@ -10,11 +10,11 @@
 <style>
   :root {
     --black: #0f0f0f;
-    --green: #2d6a2d;
-    --green-light: #3a8a3a;
-    --green-bright: #4caf50;
-    --yellow: #f5c518;
-    --white: #f8f8f4;
+    --navy: #1B3A5C;
+    --navy-dark: #142d47;
+    --orange: #E8611A;
+    --orange-dark: #c4511a;
+    --white: #F2F2F0;
     --gray: #6b6b6b;
     --light-gray: #efefeb;
   }
@@ -35,27 +35,24 @@
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
-    background: var(--black);
+    background: var(--navy);
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 5%;
     height: 64px;
-    border-bottom: 3px solid var(--green-bright);
+    border-bottom: 3px solid var(--orange);
   }
 
-  .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    color: var(--white);
-    letter-spacing: 1px;
+  .nav-logo img {
+    height: 46px;
+    width: auto;
+    display: block;
   }
-
-  .nav-logo span { color: var(--green-bright); }
 
   .nav-cta {
-    background: var(--green-bright);
-    color: var(--black);
+    background: var(--orange);
+    color: var(--white);
     font-weight: 600;
     font-size: 0.85rem;
     padding: 10px 20px;
@@ -65,12 +62,12 @@
     transition: background 0.2s;
   }
 
-  .nav-cta:hover { background: var(--yellow); }
+  .nav-cta:hover { background: var(--orange-dark); }
 
   /* HERO */
   .hero {
     min-height: 100vh;
-    background: var(--black);
+    background: var(--navy);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -90,21 +87,21 @@
         90deg,
         transparent,
         transparent 60px,
-        rgba(76,175,80,0.04) 60px,
-        rgba(76,175,80,0.04) 61px
+        rgba(232,97,26,0.04) 60px,
+        rgba(232,97,26,0.04) 61px
       ),
       repeating-linear-gradient(
         0deg,
         transparent,
         transparent 60px,
-        rgba(76,175,80,0.04) 60px,
-        rgba(76,175,80,0.04) 61px
+        rgba(232,97,26,0.04) 60px,
+        rgba(232,97,26,0.04) 61px
       );
   }
 
   .hero-badge {
     display: inline-block;
-    background: var(--green);
+    background: var(--orange);
     color: var(--white);
     font-size: 0.78rem;
     font-weight: 600;
@@ -127,11 +124,11 @@
     animation: fadeUp 0.6s 0.1s ease both;
   }
 
-  .hero h1 span { color: var(--green-bright); }
+  .hero h1 span { color: var(--orange); }
 
   .hero-sub {
     font-size: clamp(1rem, 2.5vw, 1.25rem);
-    color: #aaa;
+    color: rgba(242,242,240,0.7);
     margin-top: 24px;
     max-width: 520px;
     line-height: 1.6;
@@ -150,8 +147,8 @@
   }
 
   .btn-primary {
-    background: var(--green-bright);
-    color: var(--black);
+    background: var(--orange);
+    color: var(--white);
     font-weight: 700;
     font-size: 1.05rem;
     padding: 18px 36px;
@@ -163,7 +160,7 @@
     gap: 10px;
   }
 
-  .btn-primary:hover { background: var(--yellow); transform: translateY(-2px); }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
 
   .btn-secondary {
     background: transparent;
@@ -172,7 +169,7 @@
     font-size: 1.05rem;
     padding: 18px 36px;
     border-radius: 6px;
-    border: 2px solid #444;
+    border: 2px solid rgba(242,242,240,0.3);
     text-decoration: none;
     transition: border-color 0.2s, transform 0.15s;
     display: flex;
@@ -180,7 +177,7 @@
     gap: 10px;
   }
 
-  .btn-secondary:hover { border-color: var(--green-bright); transform: translateY(-2px); }
+  .btn-secondary:hover { border-color: var(--orange); transform: translateY(-2px); }
 
   .hero-phone {
     margin-top: 36px;
@@ -191,17 +188,17 @@
   .hero-phone a {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 2.8rem;
-    color: var(--yellow);
+    color: var(--white);
     text-decoration: none;
     letter-spacing: 3px;
     transition: color 0.2s;
   }
 
-  .hero-phone a:hover { color: var(--green-bright); }
+  .hero-phone a:hover { color: var(--orange); }
 
   .hero-phone p {
     font-size: 0.8rem;
-    color: #888;
+    color: rgba(242,242,240,0.5);
     letter-spacing: 1.5px;
     text-transform: uppercase;
     margin-top: 4px;
@@ -209,7 +206,7 @@
 
   /* TRUST BAR */
   .trust-bar {
-    background: var(--green);
+    background: var(--orange);
     padding: 18px 5%;
     display: flex;
     align-items: center;
@@ -230,7 +227,7 @@
   .trust-icon {
     width: 28px;
     height: 28px;
-    background: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.2);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -248,7 +245,7 @@
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--green-bright);
+    color: var(--orange);
     margin-bottom: 14px;
   }
 
@@ -281,13 +278,13 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: var(--green-bright);
+    background: var(--orange);
     transform: scaleX(0);
     transition: transform 0.2s;
     transform-origin: left;
   }
 
-  .service-card:hover { border-color: var(--green-bright); transform: translateY(-4px); }
+  .service-card:hover { border-color: var(--orange); transform: translateY(-4px); }
   .service-card:hover::before { transform: scaleX(1); }
 
   .service-icon {
@@ -311,7 +308,7 @@
 
   /* HOW IT WORKS */
   .how-section {
-    background: var(--black);
+    background: var(--navy);
     color: var(--white);
     padding: 90px 5%;
   }
@@ -331,8 +328,8 @@
   .step-num {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 5rem;
-    color: var(--green-bright);
-    opacity: 0.25;
+    color: var(--orange);
+    opacity: 0.35;
     line-height: 1;
     margin-bottom: 8px;
   }
@@ -345,7 +342,7 @@
     color: var(--white);
   }
 
-  .step p { font-size: 0.9rem; color: #999; line-height: 1.6; }
+  .step p { font-size: 0.9rem; color: rgba(242,242,240,0.6); line-height: 1.6; }
 
   /* BOOKING FORM */
   .booking-section {
@@ -391,7 +388,7 @@
     font-weight: 600;
   }
 
-  .contact-option:hover { border-color: var(--green-bright); transform: translateX(4px); }
+  .contact-option:hover { border-color: var(--orange); transform: translateX(4px); }
 
   .contact-option-icon {
     width: 44px;
@@ -404,8 +401,8 @@
     flex-shrink: 0;
   }
 
-  .icon-green { background: #e8f5e9; }
-  .icon-yellow { background: #fffde7; }
+  .icon-orange { background: #fde8db; }
+  .icon-navy { background: #dce6f0; }
   .icon-blue { background: #e3f2fd; }
 
   .contact-option-text { display: flex; flex-direction: column; }
@@ -425,7 +422,7 @@
     font-size: 1.8rem;
     letter-spacing: 1px;
     margin-bottom: 28px;
-    color: var(--black);
+    color: var(--navy);
   }
 
   .form-group { margin-bottom: 20px; }
@@ -457,7 +454,7 @@
 
   .form-group input:focus,
   .form-group select:focus,
-  .form-group textarea:focus { border-color: var(--green-bright); }
+  .form-group textarea:focus { border-color: var(--orange); }
 
   .form-group textarea { height: 110px; resize: vertical; }
 
@@ -465,8 +462,8 @@
 
   .submit-btn {
     width: 100%;
-    background: var(--green-bright);
-    color: var(--black);
+    background: var(--orange);
+    color: var(--white);
     font-family: 'DM Sans', sans-serif;
     font-size: 1rem;
     font-weight: 700;
@@ -479,7 +476,7 @@
     margin-top: 8px;
   }
 
-  .submit-btn:hover { background: var(--yellow); transform: translateY(-2px); }
+  .submit-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
 
   .form-note {
     text-align: center;
@@ -491,15 +488,15 @@
   /* SUCCESS */
   .success-msg {
     display: none;
-    background: #e8f5e9;
-    border: 2px solid var(--green-bright);
+    background: #fde8db;
+    border: 2px solid var(--orange);
     border-radius: 10px;
     padding: 24px;
     text-align: center;
     margin-top: 20px;
   }
 
-  .success-msg h3 { color: var(--green); font-size: 1.1rem; margin-bottom: 6px; }
+  .success-msg h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 6px; }
   .success-msg p { color: var(--gray); font-size: 0.9rem; }
 
   /* WHY US */
@@ -526,7 +523,7 @@
   .why-check {
     width: 22px;
     height: 22px;
-    background: var(--green-bright);
+    background: var(--orange);
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
@@ -540,7 +537,7 @@
 
   /* CTA BANNER */
   .cta-banner {
-    background: var(--green);
+    background: var(--navy);
     padding: 70px 5%;
     text-align: center;
     position: relative;
@@ -570,12 +567,12 @@
     position: relative;
   }
 
-  .cta-banner p { color: rgba(255,255,255,0.75); margin-bottom: 36px; font-size: 1.05rem; position: relative; }
+  .cta-banner p { color: rgba(242,242,240,0.75); margin-bottom: 36px; font-size: 1.05rem; position: relative; }
 
   .cta-phone {
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(2.5rem, 6vw, 5rem);
-    color: var(--yellow);
+    color: var(--orange);
     text-decoration: none;
     letter-spacing: 4px;
     display: block;
@@ -586,7 +583,7 @@
 
   .cta-phone:hover { color: var(--white); }
 
-  .cta-sub { font-size: 0.82rem; color: rgba(255,255,255,0.5); letter-spacing: 2px; text-transform: uppercase; position: relative; }
+  .cta-sub { font-size: 0.82rem; color: rgba(242,242,240,0.5); letter-spacing: 2px; text-transform: uppercase; position: relative; }
 
   /* FOOTER */
   footer {
@@ -596,18 +593,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: gap;
+    flex-wrap: wrap;
     gap: 20px;
-    border-top: 3px solid var(--green);
+    border-top: 3px solid var(--navy);
   }
 
-  .footer-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.4rem;
-    color: var(--white);
+  .footer-logo img {
+    height: 36px;
+    width: auto;
+    display: block;
+    opacity: 0.85;
   }
-
-  .footer-logo span { color: var(--green-bright); }
 
   footer p { font-size: 0.82rem; }
 
@@ -631,7 +627,9 @@
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">Gone<span>Today</span></div>
+  <div class="nav-logo">
+    <img src="GTJR_Logo.png" alt="Gone Today Junk Removal">
+  </div>
   <a href="#booking" class="nav-cta">Book Now</a>
 </nav>
 
@@ -716,7 +714,7 @@
 
 <!-- HOW IT WORKS -->
 <section class="how-section" id="how">
-  <div class="section-label" style="color: var(--green-bright);">Simple Process</div>
+  <div class="section-label" style="color: var(--orange);">Simple Process</div>
   <div class="section-title" style="color: var(--white);">How It Works</div>
   <div class="steps">
     <div class="step">
@@ -783,14 +781,14 @@
       <p>Fill out the form and we'll get back to you within the hour to confirm your pickup. Prefer to talk? Reach us directly below.</p>
       <div class="contact-options">
         <a href="tel:5012738111" class="contact-option">
-          <div class="contact-option-icon icon-green">📞</div>
+          <div class="contact-option-icon icon-orange">📞</div>
           <div class="contact-option-text">
             <span class="contact-option-label">Call us directly</span>
             <span class="contact-option-value">(501) 273-8111</span>
           </div>
         </a>
         <a href="sms:5012738111" class="contact-option">
-          <div class="contact-option-icon icon-yellow">💬</div>
+          <div class="contact-option-icon icon-navy">💬</div>
           <div class="contact-option-text">
             <span class="contact-option-label">Send a text</span>
             <span class="contact-option-value">(501) 273-8111</span>
@@ -874,7 +872,9 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Gone<span>Today</span> Junk Removal</div>
+  <div class="footer-logo">
+    <img src="GTJR_Logo.png" alt="Gone Today Junk Removal">
+  </div>
   <p>Serving Central Arkansas &nbsp;·&nbsp; (501) 273-8111 &nbsp;·&nbsp; gonetodayjunkremoval.today</p>
   <p>&copy; 2026 Gone Today Junk Removal. All rights reserved.</p>
 </footer>
