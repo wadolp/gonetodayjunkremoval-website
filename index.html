@@ -861,7 +861,7 @@
 
     <div class="booking-form">
       <div class="form-title">Book a Pickup</div>
-      <form id="bookingForm">
+      <form id="bookingForm" action="https://formspree.io/f/mdayjlwe" method="POST">
         <div class="form-row">
           <div class="form-group">
             <label>First Name</label>
@@ -938,8 +938,22 @@
 <script>
   document.getElementById('bookingForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    this.style.display = 'none';
-    document.getElementById('successMsg').style.display = 'block';
+    const form = this;
+    const data = new FormData(form);
+    fetch('https://formspree.io/f/mdayjlwe', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response) {
+      if (response.ok) {
+        form.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        alert('Something went wrong. Please call or text us at (501) 273-8111.');
+      }
+    }).catch(function() {
+      alert('Something went wrong. Please call or text us at (501) 273-8111.');
+    });
   });
 
   // Set min date to today
