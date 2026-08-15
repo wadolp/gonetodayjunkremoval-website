@@ -1081,10 +1081,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
+  // Telegram Bot Configuration
+  const TELEGRAM_BOT_TOKEN = '8905121129:AAGQlMYtuSbBGHhpSjWBoYMhY9-aFdxR460';
+  const TELEGRAM_CHAT_ID = '6822852995';
+
   document.getElementById('bookingForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const form = this;
     const data = new FormData(form);
+
+    // 1. Submit to Formspree
     fetch('https://formspree.io/f/mdayjlwe', {
       method: 'POST',
       body: data,
@@ -1093,12 +1099,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (response.ok) {
         form.style.display = 'none';
         document.getElementById('successMsg').style.display = 'block';
+
         // Google Ads conversion tracking
         gtag('event', 'conversion', {
           'send_to': 'AW-17045091182/iO1ECMvHhMAaEO7m3b8_',
           'value': 1.0,
           'currency': 'USD'
         });
+
+        // 2. Format Telegram message
+        const text = `🚨 *New Pickup Request!*\n` +
+          `*Name:* ${data.get('firstName')} ${data.get('lastName')}\n` +
+          `*Phone:* ${data.get('phone')}\n` +
+          `*Email:* ${data.get('email') || 'N/A'}\n` +
+          `*Address:* ${data.get('address')}, ${data.get('city')}, ${data.get('state')} ${data.get('zip')}\n` +
+          `*Service:* ${data.get('service') || 'N/A'}\n` +
+          `*Date:* ${data.get('date') || 'N/A'}\n` +
+          `*Details:* ${data.get('details') || 'None'}`;
+
+        // 3. Send message via Telegram API
+        fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: text,
+            parse_mode: 'Markdown'
+          })
+        }).catch(function(err) {
+          console.error('Telegram notification failed:', err);
+        });
+
       } else {
         alert('Something went wrong. Please call or text us at (501) 273-8111.');
       }
