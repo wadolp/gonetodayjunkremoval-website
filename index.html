@@ -21,11 +21,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gone Today Junk Removal | Fast, Reliable Hauling</title>
+<title>Gone Today Junk Removal | Fast, Reliable Hauling in Central Arkansas</title>
 <meta name="description" content="Gone Today Junk Removal — call or text (501) 273-8111 for same-day junk removal. Fast, affordable, and reliable hauling service.">
+<meta name="theme-color" content="#1B3A5C">
+
+<!-- Social sharing preview -->
+<meta property="og:title" content="Gone Today Junk Removal | Junk Gone. Today.">
+<meta property="og:description" content="Same-day junk removal in Central Arkansas. Call or text (501) 273-8111 for an upfront price.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="GTJR_large.png">
+
 <link rel="icon" type="image/png" href="small_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --black: #0f0f0f;
@@ -36,6 +45,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     --white: #F2F2F0;
     --gray: #6b6b6b;
     --light-gray: #efefeb;
+    --nav-height: 64px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -49,6 +59,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     overflow-x: hidden;
   }
 
+  /* Keeps anchor links from landing underneath the fixed nav */
+  section[id] { scroll-margin-top: calc(var(--nav-height) + 16px); }
+
+  /* Visible keyboard focus everywhere */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+  }
+
   /* NAV */
   nav {
     position: fixed;
@@ -59,7 +82,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     align-items: center;
     justify-content: space-between;
     padding: 0 5%;
-    height: 64px;
+    height: var(--nav-height);
     border-bottom: 3px solid var(--orange);
   }
 
@@ -68,6 +91,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     width: auto;
     display: block;
   }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-link {
+    color: #cfd8e3;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .nav-link:hover { color: var(--orange); }
 
   .nav-cta {
     background: var(--orange);
@@ -79,6 +118,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     text-decoration: none;
     letter-spacing: 0.5px;
     transition: background 0.2s;
+    white-space: nowrap;
   }
 
   .nav-cta:hover { background: var(--orange-dark); }
@@ -92,7 +132,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 100px 5% 60px;
+    padding: 120px 5% 70px;
     position: relative;
     overflow: hidden;
   }
@@ -101,7 +141,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     content: '';
     position: absolute;
     inset: 0;
-    background: 
+    background:
       repeating-linear-gradient(
         90deg,
         transparent,
@@ -122,13 +162,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     display: inline-block;
     background: var(--orange);
     color: var(--white);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
     text-transform: uppercase;
-    padding: 6px 18px;
+    padding: 8px 20px;
     border-radius: 100px;
     margin-bottom: 28px;
+    max-width: 560px;
     position: relative;
     animation: fadeUp 0.6s ease both;
   }
@@ -176,10 +218,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transition: transform 0.15s, background 0.2s;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
   }
 
   .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+  .btn-inline { display: inline-flex; }
 
   .btn-secondary {
     background: transparent;
@@ -206,7 +251,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   .hero-phone a {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.8rem;
+    font-size: clamp(2rem, 7vw, 2.8rem);
     color: var(--white);
     text-decoration: none;
     letter-spacing: 3px;
@@ -252,9 +297,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     align-items: center;
     justify-content: center;
     font-size: 14px;
+    flex-shrink: 0;
   }
 
-  /* SERVICES */
+  /* SECTIONS */
   .section {
     padding: 90px 5%;
   }
@@ -324,28 +370,64 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     color: var(--gray);
     line-height: 1.6;
   }
-  <!-- PRICING -->
-<section class="section" id="pricing" style="background: #fdfdfd;">
-  <div class="section-label">Upfront Pricing</div>
-  <div class="section-title">6x12 Dump Trailer Rates</div>
-  <div style="max-width: 600px; margin: 0 auto; background: var(--white); padding: 40px; border-radius: 12px; border: 2px solid var(--navy);">
-    <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
-      <span style="font-weight: 700; font-size: 1.2rem;">Minimum Charge</span>
-      <span style="font-weight: 700; font-size: 1.2rem; color: var(--orange);">$145</span>
-    </div>
-    <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
-      <span style="font-weight: 700; font-size: 1.2rem;">Half Load</span>
-      <span style="font-weight: 700; font-size: 1.2rem; color: var(--orange);">$175 - $200</span>
-    </div>
-    <div style="display: flex; justify-content: space-between; padding: 15px 0;">
-      <span style="font-weight: 700; font-size: 1.2rem;">Full Load</span>
-      <span style="font-weight: 700; font-size: 1.2rem; color: var(--orange);">$250 - $300</span>
-    </div>
-    <p style="font-size: 0.85rem; color: var(--gray); margin-top: 20px; font-style: italic; text-align: center;">
-      *Prices vary for dense construction materials and special circumstances.
-    </p>
-  </div>
-</section>
+
+  /* PRICING */
+  .pricing-section { background: #fdfdfd; }
+
+  .pricing-card {
+    max-width: 620px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 36px 40px 32px;
+    border-radius: 12px;
+    border: 2px solid var(--navy);
+    box-shadow: 0 6px 34px rgba(15,15,15,0.07);
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e4e4de;
+  }
+
+  .price-row:last-of-type { border-bottom: none; }
+
+  .price-label {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .price-sub {
+    display: block;
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  .price-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+
+  .price-note {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-top: 20px;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .pricing-cta {
+    text-align: center;
+    margin-top: 26px;
+  }
 
   /* HOW IT WORKS */
   .how-section {
@@ -446,9 +528,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .icon-navy { background: #dce6f0; }
   .icon-blue { background: #e3f2fd; }
 
-  .contact-option-text { display: flex; flex-direction: column; }
+  .contact-option-text { display: flex; flex-direction: column; min-width: 0; }
   .contact-option-label { font-size: 0.75rem; color: var(--gray); font-weight: 500; margin-bottom: 2px; }
-  .contact-option-value { font-size: 1rem; font-weight: 700; }
+  .contact-option-value { font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
   .payment-methods { margin-top: 24px; }
   .payment-label { font-size: 0.75rem; color: var(--gray); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
   .payment-icons { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -490,7 +572,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border: 2px solid #e0e0e0;
     border-radius: 8px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--black);
     background: var(--white);
     transition: border-color 0.2s;
@@ -504,6 +586,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .form-group textarea { height: 110px; resize: vertical; }
 
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-row-address { grid-template-columns: 2fr 1fr 1fr; }
 
   .submit-btn {
     width: 100%;
@@ -522,6 +605,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   .submit-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+  .submit-btn:disabled { background: var(--gray); cursor: wait; transform: none; }
 
   .form-note {
     text-align: center;
@@ -670,13 +754,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-weight: 500;
   }
 
-  @media (max-width: 768px) {
-    .ba-compare { grid-template-columns: 1fr; }
-    .ba-divider { width: 100%; height: 52px; }
-    .ba-divider-arrow { transform: rotate(90deg); }
-    .ba-panel img { height: 260px; }
-  }
-
   /* CTA BANNER */
   .cta-banner {
     background: var(--navy);
@@ -730,7 +807,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* FOOTER */
   footer {
     background: var(--black);
-    color: #666;
+    color: #999;
     padding: 40px 5%;
     display: flex;
     align-items: center;
@@ -748,6 +825,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   footer p { font-size: 0.82rem; }
+  footer a { color: #999; text-decoration: none; }
+  footer a:hover { color: var(--orange); }
 
   /* ANIMATIONS */
   @keyframes fadeUp {
@@ -755,13 +834,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     to { opacity: 1; transform: translateY(0); }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
   /* RESPONSIVE */
   @media (max-width: 768px) {
-    .booking-wrapper { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-    .trust-bar { gap: 24px; }
+    .section, .how-section, .why-section, .booking-section { padding: 64px 5%; }
+    .booking-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .form-row, .form-row-address { grid-template-columns: 1fr; }
+    .trust-bar { gap: 20px 28px; }
     .booking-form { padding: 28px 20px; }
+    .pricing-card { padding: 28px 22px; }
+    .ba-compare { grid-template-columns: 1fr; }
+    .ba-divider { width: 100%; height: 52px; }
+    .ba-divider-arrow { transform: rotate(90deg); }
+    .ba-panel img { height: 260px; }
+    .hero-actions { width: 100%; }
+    .hero-actions a { flex: 1 1 100%; }
     footer { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 520px) {
+    .nav-links { gap: 14px; }
+    .nav-link { display: none; }
+    .nav-logo img { height: 44px; }
   }
 </style>
 </head>
@@ -776,24 +874,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="nav-logo">
     <img src="GTJR_large.png" alt="Gone Today Junk Removal">
   </div>
-  <div style="display:flex;align-items:center;gap:24px;">
-    <a href="#photos" style="color:#aaa;text-decoration:none;font-size:0.9rem;font-weight:600;">Photos</a>
+  <div class="nav-links">
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#photos" class="nav-link">Photos</a>
     <a href="#booking" class="nav-cta">Book Now</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">Serving Central Arkansas Conway, Mayflower, Little Rock, North Little Rock</div>
+  <div class="hero-badge">Serving Central Arkansas — Conway · Mayflower · Little Rock · North Little Rock</div>
   <h1>Junk Gone.<br><span>Today.</span></h1>
   <p class="hero-sub">Fast, affordable junk removal. We haul it all — furniture, appliances, yard waste, cleanouts, and more. Call or text to book same-day.</p>
   <div class="hero-actions">
     <a href="tel:5012738111" class="btn-primary">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.51-1.51a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.51-1.51a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
       Call Now
     </a>
     <a href="#booking" class="btn-secondary">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       Book Online
     </a>
   </div>
@@ -806,23 +905,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- TRUST BAR -->
 <div class="trust-bar">
   <div class="trust-item">
-    <div class="trust-icon">⚡</div>
+    <div class="trust-icon" aria-hidden="true">⚡</div>
     Same-Day Service
   </div>
   <div class="trust-item">
-    <div class="trust-icon">💰</div>
+    <div class="trust-icon" aria-hidden="true">💰</div>
     Upfront Pricing
   </div>
   <div class="trust-item">
-    <div class="trust-icon">♻️</div>
+    <div class="trust-icon" aria-hidden="true">♻️</div>
     Eco-Responsible Disposal
   </div>
   <div class="trust-item">
-    <div class="trust-icon">✅</div>
-    Licensed & Insured
+    <div class="trust-icon" aria-hidden="true">✅</div>
+    Licensed &amp; Insured
   </div>
   <div class="trust-item">
-    <div class="trust-icon">🎖️</div>
+    <div class="trust-icon" aria-hidden="true">🎖️</div>
     Veteran Owned
   </div>
 </div>
@@ -830,37 +929,67 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- SERVICES -->
 <section class="section" id="services">
   <div class="section-label">What We Haul</div>
-  <div class="section-title">We Take It All</div>
+  <h2 class="section-title">We Take It All</h2>
   <div class="services-grid">
     <div class="service-card">
-      <span class="service-icon">🛋️</span>
+      <span class="service-icon" aria-hidden="true">🛋️</span>
       <h3>Furniture Removal</h3>
       <p>Sofas, beds, dressers, tables — we haul any furniture fast, no matter the size.</p>
     </div>
     <div class="service-card">
-      <span class="service-icon">🏠</span>
+      <span class="service-icon" aria-hidden="true">🏠</span>
       <h3>Full Cleanouts</h3>
       <p>Moving out? Estate cleanout? We clear entire homes, garages, and storage units.</p>
     </div>
     <div class="service-card">
-      <span class="service-icon">🔌</span>
+      <span class="service-icon" aria-hidden="true">🔌</span>
       <h3>Appliance Hauling</h3>
       <p>Old fridges, washers, dryers, microwaves — gone. Responsible disposal included.</p>
     </div>
     <div class="service-card">
-      <span class="service-icon">🌿</span>
+      <span class="service-icon" aria-hidden="true">🌿</span>
       <h3>Yard Waste</h3>
       <p>Branches, leaves, old sheds, landscaping debris — we clean it up and haul it out.</p>
     </div>
     <div class="service-card">
-      <span class="service-icon">🏗️</span>
+      <span class="service-icon" aria-hidden="true">🏗️</span>
       <h3>Construction Debris</h3>
       <p>Drywall, lumber, flooring, tiles — post-renovation cleanups handled quickly.</p>
     </div>
     <div class="service-card">
-      <span class="service-icon">🗑️</span>
+      <span class="service-icon" aria-hidden="true">🗑️</span>
       <h3>General Junk</h3>
       <p>If it's taking up space and you want it gone, we'll take care of it. Simple as that.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section" id="pricing">
+  <div class="section-label">Upfront Pricing</div>
+  <h2 class="section-title">6x12 Dump Trailer Rates</h2>
+  <div class="pricing-card">
+    <div class="price-row">
+      <span class="price-label">Minimum Charge
+        <span class="price-sub">A single item or a small pile</span>
+      </span>
+      <span class="price-value">$145</span>
+    </div>
+    <div class="price-row">
+      <span class="price-label">Half Load
+        <span class="price-sub">Roughly half the trailer</span>
+      </span>
+      <span class="price-value">$175 – $200</span>
+    </div>
+    <div class="price-row">
+      <span class="price-label">Full Load
+        <span class="price-sub">Trailer packed front to back</span>
+      </span>
+      <span class="price-value">$250 – $300</span>
+    </div>
+    <p class="price-note">Prices vary for dense construction materials and special circumstances.</p>
+    <div class="pricing-cta">
+      <a href="#booking" class="btn-primary btn-inline">Get My Free Quote</a>
     </div>
   </div>
 </section>
@@ -868,7 +997,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- HOW IT WORKS -->
 <section class="how-section" id="how">
   <div class="section-label" style="color: var(--orange);">Simple Process</div>
-  <div class="section-title" style="color: var(--white);">How It Works</div>
+  <h2 class="section-title" style="color: var(--white);">How It Works</h2>
   <div class="steps">
     <div class="step">
       <div class="step-num">01</div>
@@ -894,32 +1023,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- WHY US -->
-<section class="why-section">
+<section class="why-section" id="why">
   <div class="section-label">Why Choose Us</div>
-  <div class="section-title">Built on Trust</div>
+  <h2 class="section-title">Built on Trust</h2>
   <div class="why-grid">
     <div class="why-item">
-      <h3><span class="why-check">✓</span> Same-Day Availability</h3>
+      <h3><span class="why-check" aria-hidden="true">✓</span> Same-Day Availability</h3>
       <p>We know junk removal is urgent. Call before noon and we'll often be there today.</p>
     </div>
     <div class="why-item">
-      <h3><span class="why-check">✓</span> No Hidden Fees</h3>
+      <h3><span class="why-check" aria-hidden="true">✓</span> No Hidden Fees</h3>
       <p>The price we quote is the price you pay. We're straight with you from the first call.</p>
     </div>
     <div class="why-item">
-      <h3><span class="why-check">✓</span> We Do the Heavy Lifting</h3>
+      <h3><span class="why-check" aria-hidden="true">✓</span> We Do the Heavy Lifting</h3>
       <p>You don't move a thing. Our crew handles all loading, hauling, and cleanup.</p>
     </div>
     <div class="why-item">
-      <h3><span class="why-check">✓</span> Locally Owned</h3>
+      <h3><span class="why-check" aria-hidden="true">✓</span> Locally Owned</h3>
       <p>We're your neighbors — not a franchise. We care about doing good work in our community.</p>
     </div>
     <div class="why-item">
-      <h3><span class="why-check">✓</span> Eco-Responsible</h3>
+      <h3><span class="why-check" aria-hidden="true">✓</span> Eco-Responsible</h3>
       <p>We sort for recycling and donation before anything goes to the landfill.</p>
     </div>
     <div class="why-item">
-      <h3><span class="why-check">✓</span> Fast Response</h3>
+      <h3><span class="why-check" aria-hidden="true">✓</span> Fast Response</h3>
       <p>Text us and get a real reply fast. No voicemail black holes, no runaround.</p>
     </div>
   </div>
@@ -928,14 +1057,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- PHOTOS -->
 <section class="section" id="photos">
   <div class="section-label">Real Work</div>
-  <div class="section-title">See It For Yourself</div>
+  <h2 class="section-title">See It For Yourself</h2>
 
   <div class="ba-compare">
     <div class="ba-panel ba-before">
       <img src="images/before1.jpg" alt="Cluttered space before junk removal" loading="lazy">
       <span class="ba-tag ba-tag-before">Before</span>
     </div>
-    <div class="ba-divider"><span class="ba-divider-arrow">&#8594;</span></div>
+    <div class="ba-divider"><span class="ba-divider-arrow" aria-hidden="true">&#8594;</span></div>
     <div class="ba-panel ba-after">
       <img src="images/after1.jpg" alt="Clean, cleared space after junk removal" loading="lazy">
       <span class="ba-tag ba-tag-after">After</span>
@@ -980,21 +1109,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Fill out the form and we'll get back to you within the hour to confirm your pickup. Prefer to talk? Reach us directly below.</p>
       <div class="contact-options">
         <a href="tel:5012738111" class="contact-option">
-          <div class="contact-option-icon icon-orange">📞</div>
+          <div class="contact-option-icon icon-orange" aria-hidden="true">📞</div>
           <div class="contact-option-text">
             <span class="contact-option-label">Call us directly</span>
             <span class="contact-option-value">(501) 273-8111</span>
           </div>
         </a>
         <a href="sms:5012738111" class="contact-option">
-          <div class="contact-option-icon icon-navy">💬</div>
+          <div class="contact-option-icon icon-navy" aria-hidden="true">💬</div>
           <div class="contact-option-text">
             <span class="contact-option-label">Send a text</span>
             <span class="contact-option-value">(501) 273-8111</span>
           </div>
         </a>
         <a href="mailto:williamisadolph@gmail.com" class="contact-option">
-          <div class="contact-option-icon icon-blue">✉️</div>
+          <div class="contact-option-icon icon-blue" aria-hidden="true">✉️</div>
           <div class="contact-option-text">
             <span class="contact-option-label">Email us</span>
             <span class="contact-option-value">williamisadolph@gmail.com</span>
@@ -1017,44 +1146,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <form id="bookingForm" action="https://formspree.io/f/mdayjlwe" method="POST">
         <div class="form-row">
           <div class="form-group">
-            <label>First Name</label>
-            <input type="text" name="firstName" placeholder="John" required>
+            <label for="firstName">First Name</label>
+            <input id="firstName" type="text" name="firstName" placeholder="John" autocomplete="given-name" required>
           </div>
           <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" name="lastName" placeholder="Smith" required>
+            <label for="lastName">Last Name</label>
+            <input id="lastName" type="text" name="lastName" placeholder="Smith" autocomplete="family-name" required>
           </div>
         </div>
         <div class="form-group">
-          <label>Phone Number</label>
-          <input type="tel" name="phone" placeholder="(501) 555-0000" required>
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" name="phone" placeholder="(501) 555-0000" autocomplete="tel" required>
         </div>
         <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" name="email" placeholder="john@email.com">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" name="email" placeholder="john@email.com" autocomplete="email">
         </div>
         <div class="form-group">
-          <label>Street Address</label>
-          <input type="text" name="address" placeholder="123 Main St" required>
+          <label for="address">Street Address</label>
+          <input id="address" type="text" name="address" placeholder="123 Main St" autocomplete="street-address" required>
         </div>
-        <div class="form-row" style="grid-template-columns: 2fr 1fr 1fr;">
+        <div class="form-row form-row-address">
           <div class="form-group">
-            <label>City</label>
-            <input type="text" name="city" placeholder="Bryant" required>
+            <label for="city">City</label>
+            <input id="city" type="text" name="city" placeholder="Bryant" autocomplete="address-level2" required>
           </div>
           <div class="form-group">
-            <label>State</label>
-            <input type="text" name="state" placeholder="AR" value="AR" required>
+            <label for="state">State</label>
+            <input id="state" type="text" name="state" placeholder="AR" value="AR" autocomplete="address-level1" required>
           </div>
           <div class="form-group">
-            <label>Zip</label>
-            <input type="text" name="zip" placeholder="72022" required>
+            <label for="zip">Zip</label>
+            <input id="zip" type="text" name="zip" placeholder="72022" inputmode="numeric" autocomplete="postal-code" required>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Service Type</label>
-            <select name="service">
+            <label for="service">Service Type</label>
+            <select id="service" name="service">
               <option value="">Select service...</option>
               <option>Furniture Removal</option>
               <option>Full Cleanout</option>
@@ -1065,15 +1194,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </select>
           </div>
           <div class="form-group">
-            <label>Preferred Date</label>
-            <input type="date" name="date">
+            <label for="date">Preferred Date</label>
+            <input id="date" type="date" name="date">
           </div>
         </div>
         <div class="form-group">
-          <label>Tell us what you need hauled</label>
-          <textarea name="details" placeholder="Describe the items or amount of junk (e.g. 2 sofas, old fridge, misc boxes)..."></textarea>
+          <label for="details">Tell us what you need hauled</label>
+          <textarea id="details" name="details" placeholder="Describe the items or amount of junk (e.g. 2 sofas, old fridge, misc boxes)..."></textarea>
         </div>
-        <button type="submit" class="submit-btn">Request My Pickup →</button>
+        <button type="submit" class="submit-btn" id="submitBtn">Request My Pickup →</button>
         <p class="form-note">We'll confirm within 1 hour during business hours.</p>
       </form>
       <div class="success-msg" id="successMsg">
@@ -1097,13 +1226,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="footer-logo">
     <img src="GTJR_large.png" alt="Gone Today Junk Removal">
   </div>
-  <p>Serving Central Arkansas &nbsp;·&nbsp; (501) 273-8111 &nbsp;·&nbsp; gonetodayjunkremoval.today</p>
+  <p>Serving Central Arkansas &nbsp;·&nbsp; <a href="tel:5012738111">(501) 273-8111</a> &nbsp;·&nbsp; gonetodayjunkremoval.today</p>
   <p>&copy; 2026 Gone Today Junk Removal. All rights reserved.</p>
-
 </footer>
 
 <script>
   // Telegram Bot Configuration
+  // NOTE: this token is visible to anyone who views the page source. Rotate it and
+  // move this call behind a server-side endpoint (or a Formspree/Zapier alert) when you can.
   const TELEGRAM_BOT_TOKEN = '8905121129:AAGQlMYtuSbBGHhpSjWBoYMhY9-aFdxR460';
   const TELEGRAM_CHAT_ID = '6822852995';
 
@@ -1111,6 +1241,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     e.preventDefault();
     const form = this;
     const data = new FormData(form);
+    const btn = document.getElementById('submitBtn');
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    function resetButton() {
+      btn.disabled = false;
+      btn.textContent = 'Request My Pickup →';
+    }
 
     // 1. Submit to Formspree
     fetch('https://formspree.io/f/mdayjlwe', {
@@ -1120,7 +1259,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }).then(function(response) {
       if (response.ok) {
         form.style.display = 'none';
-        document.getElementById('successMsg').style.display = 'block';
+        const success = document.getElementById('successMsg');
+        success.style.display = 'block';
+        success.scrollIntoView({ block: 'center', behavior: 'smooth' });
 
         // Google Ads conversion tracking
         gtag('event', 'conversion', {
@@ -1153,9 +1294,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         });
 
       } else {
+        resetButton();
         alert('Something went wrong. Please call or text us at (501) 273-8111.');
       }
     }).catch(function() {
+      resetButton();
       alert('Something went wrong. Please call or text us at (501) 273-8111.');
     });
   });
