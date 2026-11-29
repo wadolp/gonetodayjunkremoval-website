@@ -29,7 +29,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:title" content="Gone Today Junk Removal | Junk Gone. Today.">
 <meta property="og:description" content="Same-day junk removal in Central Arkansas. Call or text (501) 273-8111 for an upfront price.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="GTJR_large.png">
+<meta property="og:image" content="https://gonetodayjunkremoval.today/GTJR_large.png">
+<meta property="og:url" content="https://gonetodayjunkremoval.today/">
+
+<!-- Local business info for Google search -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Gone Today Junk Removal",
+  "url": "https://gonetodayjunkremoval.today/",
+  "telephone": "+1-501-273-8111",
+  "image": "https://gonetodayjunkremoval.today/GTJR_large.png",
+  "priceRange": "$145-$300",
+  "areaServed": ["Conway, AR", "Mayflower, AR", "Little Rock, AR", "North Little Rock, AR"],
+  "paymentAccepted": "Cash, Venmo, Cash App"
+}
+</script>
 
 <link rel="icon" type="image/png" href="small_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -374,8 +390,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* PRICING */
   .pricing-section { background: #fdfdfd; }
 
+  .pricing-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .pricing-photo img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 6px 34px rgba(15,15,15,0.12);
+  }
+
+  .pricing-photo figcaption {
+    font-size: 0.88rem;
+    color: var(--gray);
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+
   .pricing-card {
     max-width: 620px;
+    width: 100%;
     margin: 0 auto;
     background: var(--white);
     padding: 36px 40px 32px;
@@ -754,6 +797,58 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-weight: 500;
   }
 
+  /* REVIEWS */
+  .reviews-section { background: #fdfdfd; }
+
+  .rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: -24px 0 36px;
+  }
+
+  .rating-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--navy);
+  }
+
+  .rating-stars, .review-stars { color: #F5B301; letter-spacing: 2px; }
+  .rating-stars { font-size: 1.5rem; }
+  .rating-count { color: var(--gray); font-weight: 600; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .review-card {
+    background: var(--white);
+    border: 2px solid #e4e4de;
+    border-top: 4px solid var(--orange);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .review-stars { font-size: 1.1rem; }
+
+  .review-card blockquote {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--black);
+    flex: 1;
+  }
+
+  .review-card figcaption { font-weight: 700; color: var(--navy); }
+
+  .reviews-cta { text-align: center; margin-top: 36px; }
+
   /* CTA BANNER */
   .cta-banner {
     background: var(--navy);
@@ -828,6 +923,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   footer a { color: #999; text-decoration: none; }
   footer a:hover { color: var(--orange); }
 
+  /* MOBILE CALL / TEXT BAR */
+  .mobile-bar { display: none; }
+
+  @media (max-width: 768px) {
+    .mobile-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 99;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.18);
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--navy);
+    }
+    .mobile-bar a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .mobile-bar .mb-call { background: var(--orange); }
+    .mobile-bar .mb-text { background: var(--navy); }
+    body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  }
+
   /* ANIMATIONS */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(24px); }
@@ -847,6 +972,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .trust-bar { gap: 20px 28px; }
     .booking-form { padding: 28px 20px; }
     .pricing-card { padding: 28px 22px; }
+    .pricing-layout { grid-template-columns: 1fr; gap: 28px; }
+    .pricing-photo img { height: 260px; }
     .ba-compare { grid-template-columns: 1fr; }
     .ba-divider { width: 100%; height: 52px; }
     .ba-divider-arrow { transform: rotate(90deg); }
@@ -877,6 +1004,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="nav-links">
     <a href="#pricing" class="nav-link">Pricing</a>
     <a href="#photos" class="nav-link">Photos</a>
+    <a href="#reviews" class="nav-link">Reviews</a>
     <a href="#booking" class="nav-cta">Book Now</a>
   </div>
 </nav>
@@ -904,6 +1032,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- TRUST BAR -->
 <div class="trust-bar">
+  <a href="#reviews" class="trust-item" style="text-decoration:none;">
+    <div class="trust-icon" aria-hidden="true">⭐</div>
+    5.0 on Google (30 Reviews)
+  </a>
   <div class="trust-item">
     <div class="trust-icon" aria-hidden="true">⚡</div>
     Same-Day Service
@@ -968,6 +1100,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="section pricing-section" id="pricing">
   <div class="section-label">Upfront Pricing</div>
   <h2 class="section-title">6x12 Dump Trailer Rates</h2>
+  <div class="pricing-layout">
+  <figure class="pricing-photo">
+    <img src="images/trailersize.jpg" alt="Gone Today's 6x12 dump trailer, used to price every job" loading="lazy">
+    <figcaption>Our 6x12 dump trailer — you pay for how much of it your junk fills.</figcaption>
+  </figure>
   <div class="pricing-card">
     <div class="price-row">
       <span class="price-label">Minimum Charge
@@ -991,6 +1128,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="pricing-cta">
       <a href="#booking" class="btn-primary btn-inline">Get My Free Quote</a>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1074,6 +1212,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="photos-grid">
     <div class="photo-card">
+      <img src="images/work1.jpg" alt="Owner of Gone Today Junk Removal working a job" loading="lazy">
+      <div class="photo-caption">Owner-operated — the guy you call is the guy who shows up.</div>
+    </div>
+    <div class="photo-card">
+      <img src="images/work2.jpg" alt="Owner hauling junk on a job site" loading="lazy">
+      <div class="photo-caption">Veteran owned, hands-on, every job.</div>
+    </div>
+    <div class="photo-card">
       <img src="images/job1.jpg" alt="Gone Today Junk Removal — job complete" loading="lazy">
       <div class="photo-caption">Job done. Another happy customer. 👍</div>
     </div>
@@ -1100,6 +1246,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- REVIEWS -->
+<section class="section reviews-section" id="reviews">
+  <div class="section-label">Customer Reviews</div>
+  <h2 class="section-title">Don't Take Our Word For It</h2>
+
+  <div class="rating-summary">
+    <span class="rating-score">5.0</span>
+    <span class="rating-stars" aria-label="5 out of 5 stars">★★★★★</span>
+    <span class="rating-count">30 reviews on Google</span>
+  </div>
+
+  <div class="reviews-grid">
+    <figure class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>Very quick to respond. I was on a deadline to get rid of items and he worked with me to make it happen. Helped load the items up and just made the situation go from stressful to stress free!</blockquote>
+      <figcaption>— Amalie L.</figcaption>
+    </figure>
+    <figure class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>Super helpful! They responded to my request quickly and even though we were at smidge outside their service range they still came to us to grab our items!! Very friendly, very professional and very efficient! 10/10 would/will use again!!</blockquote>
+      <figcaption>— Erica B.</figcaption>
+    </figure>
+    <figure class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>So glad he was available as soon as he was!! He was able to get so much clutter removed from our home. William is such a nice guy too. Much appreciated.</blockquote>
+      <figcaption>— Courtney G.</figcaption>
+    </figure>
+  </div>
+
+  <div class="reviews-cta">
+    <a href="https://share.google/WGx1fdUZZq4NLiHfR" class="btn-primary btn-inline" target="_blank" rel="noopener">See All 30 Reviews on Google</a>
+  </div>
+</section>
+
 <!-- BOOKING -->
 <section class="booking-section" id="booking">
   <div class="booking-wrapper">
@@ -1120,13 +1300,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="contact-option-text">
             <span class="contact-option-label">Send a text</span>
             <span class="contact-option-value">(501) 273-8111</span>
-          </div>
-        </a>
-        <a href="mailto:williamisadolph@gmail.com" class="contact-option">
-          <div class="contact-option-icon icon-blue" aria-hidden="true">✉️</div>
-          <div class="contact-option-text">
-            <span class="contact-option-label">Email us</span>
-            <span class="contact-option-value">williamisadolph@gmail.com</span>
           </div>
         </a>
       </div>
@@ -1169,7 +1342,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="form-row form-row-address">
           <div class="form-group">
             <label for="city">City</label>
-            <input id="city" type="text" name="city" placeholder="Bryant" autocomplete="address-level2" required>
+            <input id="city" type="text" name="city" placeholder="Conway" autocomplete="address-level2" required>
           </div>
           <div class="form-group">
             <label for="state">State</label>
@@ -1177,7 +1350,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="form-group">
             <label for="zip">Zip</label>
-            <input id="zip" type="text" name="zip" placeholder="72022" inputmode="numeric" autocomplete="postal-code" required>
+            <input id="zip" type="text" name="zip" placeholder="72032" inputmode="numeric" autocomplete="postal-code" required>
           </div>
         </div>
         <div class="form-row">
@@ -1226,17 +1399,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="footer-logo">
     <img src="GTJR_large.png" alt="Gone Today Junk Removal">
   </div>
-  <p>Serving Central Arkansas &nbsp;·&nbsp; <a href="tel:5012738111">(501) 273-8111</a> &nbsp;·&nbsp; gonetodayjunkremoval.today</p>
+  <p>Serving Central Arkansas &nbsp;·&nbsp; <a href="tel:5012738111">(501) 273-8111</a> &nbsp;·&nbsp; <a href="https://gonetodayjunkremoval.today/">gonetodayjunkremoval.today</a></p>
   <p>&copy; 2026 Gone Today Junk Removal. All rights reserved.</p>
 </footer>
 
-<script>
-  // Telegram Bot Configuration
-  // NOTE: this token is visible to anyone who views the page source. Rotate it and
-  // move this call behind a server-side endpoint (or a Formspree/Zapier alert) when you can.
-  const TELEGRAM_BOT_TOKEN = '8905121129:AAGQlMYtuSbBGHhpSjWBoYMhY9-aFdxR460';
-  const TELEGRAM_CHAT_ID = '6822852995';
+<!-- MOBILE CALL / TEXT BAR (phones only) -->
+<div class="mobile-bar">
+  <a href="tel:5012738111" class="mb-call">📞 Call</a>
+  <a href="sms:5012738111" class="mb-text">💬 Text Us</a>
+</div>
 
+<script>
   document.getElementById('bookingForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const form = this;
@@ -1251,7 +1424,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       btn.textContent = 'Request My Pickup →';
     }
 
-    // 1. Submit to Formspree
+    // Submit to Formspree (Formspree sends the new-request alert)
     fetch('https://formspree.io/f/mdayjlwe', {
       method: 'POST',
       body: data,
@@ -1268,29 +1441,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           'send_to': 'AW-17045091182/iO1ECMvHhMAaEO7m3b8_',
           'value': 1.0,
           'currency': 'USD'
-        });
-
-        // 2. Format Telegram message
-        const text = `🚨 *New Pickup Request!*\n` +
-          `*Name:* ${data.get('firstName')} ${data.get('lastName')}\n` +
-          `*Phone:* ${data.get('phone')}\n` +
-          `*Email:* ${data.get('email') || 'N/A'}\n` +
-          `*Address:* ${data.get('address')}, ${data.get('city')}, ${data.get('state')} ${data.get('zip')}\n` +
-          `*Service:* ${data.get('service') || 'N/A'}\n` +
-          `*Date:* ${data.get('date') || 'N/A'}\n` +
-          `*Details:* ${data.get('details') || 'None'}`;
-
-        // 3. Send message via Telegram API
-        fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: text,
-            parse_mode: 'Markdown'
-          })
-        }).catch(function(err) {
-          console.error('Telegram notification failed:', err);
         });
 
       } else {
